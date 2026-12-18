@@ -12,7 +12,7 @@ A Veeam Service Provider Console (VSPC) plugin for installing, updating and remo
 
 - [User Guide](docs/USER_GUIDE.md): how to install the Plugin Manager, its capabilities, and its limitations.
 - [How to publish your plugin to the catalog](docs/PUBLISHING.md)
-- [How the Plugin Manager works](docs/BUILD.md): how the plugin works inside VSPC, its configuration, and how to build, sign and test it.
+- [How the Plugin Manager works](docs/BUILD.md)
 
 ## ✍ Contributions
 
