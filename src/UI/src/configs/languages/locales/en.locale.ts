@@ -118,7 +118,7 @@ export const enLocale = {
     CATALOG_SETTINGS: 'Catalog',
     CATALOG_SETTINGS_DESCRIPTION: 'Plugin Manager lists the plugins in a catalog file published on GitHub. Each plugin is downloaded from the releases of its own GitHub repository.',
     CATALOG_URL: 'Catalog location',
-    CATALOG_URL_HINT: 'An https URL, or the full path to a catalog file on one of the VSPC server\'s own drives (not a network share). Leave empty for the default: {0}',
+    CATALOG_URL_HINT: 'An https URL, or the full path to a catalog file on one of the VSPC server\'s own drives (not a network share). Leave empty for the default.',
     INCLUDE_PRERELEASES: 'Show pre-releases',
     INCLUDE_PRERELEASES_HINT: 'Offer GitHub releases their authors marked as pre-releases.',
     ALLOW_ORGANIZATIONS: 'Make this plugin available to all organizations',
