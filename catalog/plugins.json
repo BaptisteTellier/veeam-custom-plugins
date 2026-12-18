@@ -1,0 +1,17 @@
+{
+  "$schema": "./plugins.schema.json",
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "pluginId": "435de793e6f949a0874a8d8f11f3b3e1",
+      "packageId": "PluginManager",
+      "name": "Plugin Manager",
+      "description": "Install, update and remove VSPC plugins from this catalog.",
+      "author": "Chris Arceneaux",
+      "repository": "VeeamHub/veeam-custom-plugins",
+      "serviceHttpPort": 34051,
+      "signingCertificates": ["3F7E6724FB134C43E828DB1CCC43179E15F0562801EBC7520F47BFDCC90C6F80"],
+      "tags": ["administration"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Plugin Manager for Veeam Service Provider Console
+
+A Veeam Service Provider Console (VSPC) plugin for installing, updating and removing other VSPC plugins from a catalog hosted on GitHub.
+
+| Plugin | Description |
+| --- | --- |
+| [Plugin Manager](https://github.com/VeeamHub/veeam-custom-plugins) | Install, update and remove VSPC plugins from this catalog. |
+
+**Note:** While the plugin catalog is hosted in [this repository](catalog/plugins.json), each plugin lives in its own GitHub repository and publishes its signed `.nupkg` package as a release asset.
+
+## 📗 Documentation
+
+- [User Guide](docs/USER_GUIDE.md): how to install the Plugin Manager, its capabilities, and its limitations.
+- [How to publish your plugin to the catalog](docs/PUBLISHING.md)
+- [How the Plugin Manager works](docs/BUILD.md): how the plugin works inside VSPC, its configuration, and how to build, sign and test it.
+
+## ✍ Contributions
+
+We welcome contributions from the community! We encourage you to create [issues](https://github.com/VeeamHub/veeam-custom-plugins/issues/new/choose) for Bugs & Feature Requests and submit Pull Requests. For more detailed information, refer to our [Contributing Guide](CONTRIBUTING.md).
+
+To add your plugin to the catalog, follow [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
+## 🤝🏾 License
+
+- [MIT License](LICENSE)
+- The Veeam UI packages in [npm_packages/](npm_packages/) are not covered by the MIT License. They are Veeam's proprietary UI Kit, licensed under [npm_packages/LICENSE.txt](npm_packages/LICENSE.txt).
+
+## 🤔 Questions
+
+If you have any questions or something is unclear, please don't hesitate to [create an issue](https://github.com/VeeamHub/veeam-custom-plugins/issues/new/choose) and let us know!

@@ -1,0 +1,27 @@
+# Checks catalog changes against GitHub: each listed repository must have a release whose .nupkg is a signed VSPC
+# plugin with the package ID and plugin ID the catalog gives, signed with a listed certificate that isn't the default
+# test certificate, and no repository may publish a signing key that opens with a well-known password.
+name: Catalog
+
+on:
+  pull_request:
+    paths: ['catalog/**', 'tools/validate_catalog.py']
+  push:
+    branches: [main]
+    paths: ['catalog/**', 'tools/validate_catalog.py']
+  schedule:
+    - cron: '17 6 * * 1' # weekly: catches repositories that were deleted or lost their releases
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate catalog and packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -I tools/validate_catalog.py --check-packages

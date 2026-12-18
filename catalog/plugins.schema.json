@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/VeeamHub/veeam-custom-plugins/main/catalog/plugins.schema.json",
+  "title": "VSPC Plugin Manager catalog",
+  "type": "object",
+  "required": ["schemaVersion", "plugins"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "plugins": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/plugin" }
+    }
+  },
+  "$defs": {
+    "plugin": {
+      "type": "object",
+      "required": ["pluginId", "packageId", "name", "description", "author", "repository", "serviceHttpPort", "signingCertificates"],
+      "additionalProperties": false,
+      "properties": {
+        "pluginId": {
+          "description": "The <pluginId> in the package's content/any/any/plugin.manifest.xml: 32 hexadecimal digits, lowercase, no dashes.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "packageId": {
+          "description": "The <id> in the package's .nuspec. Must not start with 'Veeam'.",
+          "type": "string",
+          "pattern": "^(?![Vv][Ee][Ee][Aa][Mm])[A-Za-z0-9_.-]{1,100}$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "repository": {
+          "description": "GitHub repository as owner/name. Each release must attach the signed .nupkg as an asset.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}$"
+        },
+        "serviceHttpPort": {
+          "description": "The <serviceHttpPort> in the package's plugin.manifest.xml. No two plugins in the catalog may use the same port: VSPC can't run both, and one shows as Disconnected.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "signingCertificates": {
+          "description": "SHA-256 fingerprints of the certificates the plugin's packages are signed with (the 'SHA256 hash' that 'dotnet nuget verify --all <package> -v n' shows for the signer). Plugin Manager refuses a package signed with any other certificate. List more than one while you change certificates.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" }
+        },
+        "assetPattern": {
+          "description": "Wildcard (* and ?) for the release asset to install, when a release has more than one .nupkg. Default: <packageId>.*.nupkg, then *.nupkg.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "homepage": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "minVspcVersion": {
+          "description": "Oldest VSPC version the plugin supports, for example 9.1.",
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+){0,3}$"
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 10,
+          "items": { "type": "string", "pattern": "^[a-z0-9-]{1,30}$" }
+        }
+      }
+    }
+  }
+}
