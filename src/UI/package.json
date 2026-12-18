@@ -1,6 +1,6 @@
 {
     "name": "PluginManager",
-    "version": "0.1.40",
+    "version": "0.1.42",
     "description": "Plugin Manager plugin for Veeam Service Provider Console",
     "private": true,
     "config": {

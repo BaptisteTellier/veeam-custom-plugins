@@ -42,7 +42,7 @@ public class GitHubTokenTests
     [Fact]
     public void CatalogFailureHintIsOnItsOwnLine()
     {
-        const string Url = "https://raw.githubusercontent.com/VeeamHub/veeam-custom-plugins/main/catalog/plugins.json";
+        const string Url = "https://raw.githubusercontent.com/VeeamHub/veeam-custom-plugins/refs/heads/main/catalog/plugins.json";
         var warning = CatalogService.DescribeReadFailure(Url, new CatalogService.CatalogReadException(
             "the server returned 404 Not Found", "Check the URL, and that the GitHub token on the Settings page can read the repository."));
 

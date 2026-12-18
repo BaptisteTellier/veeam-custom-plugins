@@ -11,7 +11,7 @@ public sealed class PluginManagerOptions
     public const string KeysFolderName = "keys";
 
     /// <summary>The catalog published in this project's GitHub repository.</summary>
-    public const string DefaultCatalogUrl = "https://raw.githubusercontent.com/VeeamHub/veeam-custom-plugins/main/catalog/plugins.json";
+    public const string DefaultCatalogUrl = "https://raw.githubusercontent.com/VeeamHub/veeam-custom-plugins/refs/heads/main/catalog/plugins.json";
 
     // PLUGIN_MANAGER_ROOT allows running outside Windows/ProgramData (e.g. local development).
     public static readonly string DefaultRootDirectory =
