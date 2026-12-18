@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: VSPC Plugin Manager
+  version: 0.1.40
+servers:
+  - url: https://localhost/
+tags:
+  - name: Catalog
+  - name: Settings
+  - name: Pages
+
+#
+# VSPC proxies only the paths declared here to the plugin service.
+# Not published (called by VSPC directly):
+#   /api/v1/healthcheck, /api/v1/readiness, /api/v1/logs, /api/v1/localdata
+#
+paths:
+  /api/v1/about:
+    get:
+      tags: [Catalog]
+      summary: Get this plugin's ID and version
+      operationId: getAbout
+      responses:
+        '200': { description: Successful operation }
+        '401': { description: Unauthenticated }
+        '403': { description: Forbidden }
+
+  /api/v1/catalog:
+    get:
+      tags: [Catalog]
+      summary: Get the plugin catalog with each plugin's GitHub releases (cached)
+      operationId: getCatalog
+      responses:
+        '200': { description: Successful operation }
+        '401': { description: Unauthenticated }
+        '403': { description: Forbidden }
+
+  /api/v1/catalog/refresh:
+    post:
+      tags: [Catalog]
+      summary: Read the catalog and releases from GitHub again
+      operationId: refreshCatalog
+      responses:
+        '200': { description: Successful operation }
+        '401': { description: Unauthenticated }
+        '403': { description: Forbidden }
+
+  /api/v1/catalog/{pluginId}/releases/{version}/package:
+    get:
+      tags: [Catalog]
+      summary: Download and verify a release package; returns it base64-encoded for upload to VSPC
+      operationId: getPackage
+      parameters:
+        - name: pluginId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: version
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Successful operation }
+        '400': { description: Package too large }
+        '404': { description: Release not in the catalog }
+        '409': { description: Another program on the VSPC server already uses the plugin's service port }
+        '502': { description: Download failed or package doesn't match the catalog }
+
+  /api/v1/settings:
+    get:
+      tags: [Settings]
+      summary: Get settings
+      operationId: getSettings
+      responses:
+        '200': { description: Successful operation }
+    put:
+      tags: [Settings]
+      summary: Save settings
+      operationId: setSettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SettingsInput' }
+      responses:
+        '200': { description: Successful operation }
+        '400': { description: Validation error }
+
+  /api/v1/audit:
+    post:
+      tags: [Catalog]
+      summary: Record an install, update or removal in the plugin log
+      operationId: audit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AuditInput' }
+      responses:
+        '200': { description: Successful operation }
+
+  # Page: the Plugin Manager UI is served by the plugin service (SPA fallback to index.html).
+  # VSPC only proxies declared paths, so without this /plugins/{pluginId}/ returns 404.
+  /:
+    post:
+      tags: [Pages]
+      summary: Plugin Manager page
+      operationId: getIndexHtmlPage
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            text/html:
+              schema:
+                type: object
+
+components:
+  schemas:
+    SettingsInput:
+      type: object
+      properties:
+        catalogUrl: { type: string, nullable: true, maxLength: 2048 }
+        includePrereleases: { type: boolean }
+        allowToOrganizationsByDefault: { type: boolean }
+        gitHubToken: { type: string, nullable: true, maxLength: 255 }
+        clearGitHubToken: { type: boolean }
+    AuditInput:
+      type: object
+      required: [action, succeeded]
+      properties:
+        action: { type: string, enum: [Install, Update, Remove] }
+        pluginId: { type: string }
+        name: { type: string }
+        version: { type: string }
+        fromVersion: { type: string }
+        succeeded: { type: boolean }
+        message: { type: string }

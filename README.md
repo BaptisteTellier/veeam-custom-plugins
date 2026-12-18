@@ -1,18 +1,29 @@
-# Veeam Custom Plugins
+# Plugin Manager for Veeam Service Provider Console
 
-This repository contains community-driven custom plugins for use with the Veeam Service Provider Console. It is intended to provide a central place for plugins that can help automate, customize, and extend Veeam operations. Plugins in this repository are not created by Veeam R&D or validated by Veeam Q&A. They are maintained by community members which may or not be Veeam employees.
+A Veeam Service Provider Console (VSPC) plugin for installing, updating and removing other VSPC plugins from a catalog hosted on GitHub.
+
+| Plugin | Description |
+| --- | --- |
+| [Plugin Manager](https://github.com/VeeamHub/veeam-custom-plugins) | Install, update and remove VSPC plugins from this catalog. |
+
+**Note:** While the plugin catalog is hosted in [this repository](catalog/plugins.json), each plugin lives in its own GitHub repository and publishes its signed `.nupkg` package as a release asset.
 
 ## 📗 Documentation
 
-Documentation, including usage instructions, can be found within each plugin directory.
+- [User Guide](docs/USER_GUIDE.md): how to install the Plugin Manager, its capabilities, and its limitations.
+- [How to publish your plugin to the catalog](docs/PUBLISHING.md)
+- [How the Plugin Manager works](docs/BUILD.md)
 
 ## ✍ Contributions
 
-We welcome contributions from the community! We encourage you to create [issues](https://github.com/VeeamHub/veeam-custom-plugins/issues/new/choose) for bugs, feature requests, and enhancement ideas, and submit pull requests. For more detailed information, refer to our [Contributing Guide](CONTRIBUTING.md).
+We welcome contributions from the community! We encourage you to create [issues](https://github.com/VeeamHub/veeam-custom-plugins/issues/new/choose) for Bugs & Feature Requests and submit Pull Requests. For more detailed information, refer to our [Contributing Guide](CONTRIBUTING.md).
+
+To add your plugin to the catalog, follow [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## 🤝🏾 License
 
-* [MIT License](LICENSE)
+- [MIT License](LICENSE)
+- The Veeam UI packages in [npm_packages/](npm_packages/) are not covered by the MIT License. They are Veeam's proprietary UI Kit, licensed under [npm_packages/LICENSE.txt](npm_packages/LICENSE.txt).
 
 ## 🤔 Questions
 

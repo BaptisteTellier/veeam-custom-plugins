@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+    <metadata>
+        <id>PluginManager</id>
+        <version>0.1.40</version>
+        <description>Plugin Manager for Veeam Service Provider Console. Browse a catalog of community plugins hosted on GitHub, then install, update and remove them from one page.</description>
+        <authors>Chris Arceneaux</authors>
+        <icon>content\any\any\ui-content\favicon.png</icon>
+    </metadata>
+    <files>
+        <file src="content\**\*.*" exclude="content\**\*.map" target="content\" />
+    </files>
+</package>
