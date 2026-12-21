@@ -12,6 +12,17 @@
       "serviceHttpPort": 34051,
       "signingCertificates": ["3F7E6724FB134C43E828DB1CCC43179E15F0562801EBC7520F47BFDCC90C6F80"],
       "tags": ["administration"]
+    },
+    {
+      "pluginId": "a1022f7c296c4a2d8a17835022125846",
+      "packageId": "ReportBuilder",
+      "name": "Report Builder",
+      "description": "Build custom reports using VSPC REST API data.",
+      "author": "Chris Arceneaux",
+      "repository": "VeeamHub/vspc-report-builder",
+      "serviceHttpPort": 33261,
+      "signingCertificates": ["170596C996DC06B3C1D402DA72E7AF0A3E7FBAAF8C45E0185E4DE51E3B7B9EC9"],
+      "tags": ["reporting"]
     }
   ]
 }
