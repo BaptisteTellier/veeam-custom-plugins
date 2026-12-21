@@ -9,6 +9,14 @@ A Veeam Service Provider Console (VSPC) plugin for installing, updating and remo
 
 **Note:** While the plugin catalog is hosted in [this repository](catalog/plugins.json), each plugin lives in its own GitHub repository and publishes its signed `.nupkg` package as a release asset.
 
+## 🚀 Quick start
+
+1. Download `PluginManager.<version>.nupkg` from this repository's [releases](https://github.com/VeeamHub/veeam-custom-plugins/releases).
+2. Upload it in **VSPC > Configuration > Catalog > Upload Custom Plugin**.
+3. Wait 10 seconds
+4. Refresh browser until the new plugin shows a status of `Configured`
+5. Click on the newly installed Plugin Manager box
+
 ## 📗 Documentation
 
 - [User Guide](docs/USER_GUIDE.md): how to install the Plugin Manager, its capabilities, and its limitations.

@@ -5,8 +5,10 @@ This guide covers how to install the Plugin Manager, its capabilities, and its l
 ## Installing the plugin
 
 1. Download `PluginManager.<version>.nupkg` from this repository's [releases](https://github.com/VeeamHub/veeam-custom-plugins/releases).
-2. Upload it in **VSPC > Configuration > Plugin Library > Catalog > Upload Custom Plugin**.
-3. Open it from **Configuration > Plugin Library > Catalog > Plugin Manager**. The plugin has two pages: **Plugins** and **Settings**.
+2. Upload it in **VSPC > Configuration > Catalog > Upload Custom Plugin**.
+3. Wait 10 seconds
+4. Refresh browser until the new plugin shows a status of `Configured`
+5. Click on the newly installed Plugin Manager box
 
 Only users with the **Portal Administrator** role can open and use the plugin.
 
