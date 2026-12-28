@@ -29,6 +29,19 @@
       "tags": ["psa", "ticketing", "billing"]
     },
     {
+      "pluginId": "42b6e9202e6545a09894cd9a7ca90b54",
+      "packageId": "BaptisteTellier.Plugin.NotificationHub",
+      "name": "Notification Hub",
+      "description": "Send the alarms of VSPC to the tools of your team: Teams, Slack, PagerDuty, phones, webhooks and more, with rules per tenant, severity and kind of alarm, a history, and a message when the alarm is over.",
+      "author": "Baptiste Tellier",
+      "repository": "BaptisteTellier/notificationhub-vspc",
+      "serviceHttpPort": 33281,
+      "signingCertificates": ["31C44C004A0F76C59EF1B2BE4EC47531B961BDD6273CC1F544680126CB233637"],
+      "homepage": "https://github.com/BaptisteTellier/notificationhub-vspc#readme",
+      "minVspcVersion": "9.4",
+      "tags": ["notifications", "alarms", "integration"]
+    },
+    {
       "pluginId": "435de793e6f949a0874a8d8f11f3b3e1",
       "packageId": "PluginManager",
       "name": "Plugin Manager",
