@@ -29,6 +29,19 @@
       "tags": ["psa", "ticketing", "billing"]
     },
     {
+      "pluginId": "25f7108c6ebc4927933d777b63e490dc",
+      "packageId": "BaptisteTellier.Plugin.HealthCheck",
+      "name": "Health Check",
+      "description": "Health checks of the managed Veeam Backup & Replication servers: score, findings with recommendations, global dashboard, full report per tenant, schedule, alarms and e-mail.",
+      "author": "Baptiste Tellier",
+      "repository": "BaptisteTellier/healthcheck-vspc",
+      "serviceHttpPort": 33291,
+      "signingCertificates": ["DDCA72903C39B99F1DD7C1E2BDA85DF82431087A0C17C2D1D544479DDE1F4AAA"],
+      "homepage": "https://github.com/BaptisteTellier/healthcheck-vspc#readme",
+      "minVspcVersion": "9.4",
+      "tags": ["reporting", "monitoring", "health-check"]
+    },
+    {
       "pluginId": "435de793e6f949a0874a8d8f11f3b3e1",
       "packageId": "PluginManager",
       "name": "Plugin Manager",
