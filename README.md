@@ -6,7 +6,7 @@ A Veeam Service Provider Console (VSPC) plugin for installing, updating and remo
 | --- | --- |
 | [Autodeploy for VSPC](https://github.com/BaptisteTellier/autodeploy-vspc) | Build, deploy and manage Veeam Software Appliances for your tenants: cloud-init configuration disks, whole Veeam infrastructures on your hypervisor, and appliance settings. |
 | [Autotask PSA](https://github.com/jolson-veeam/vspc-autotask-plugin) | Connect VSPC to Autotask PSA: map companies, bill measured usage to Autotask contracts, and open and close Autotask tickets from VSPC alarms. |
-| [Health Check](https://github.com/BaptisteTellier/healthcheck-vspc) | Health checks of the managed Veeam Backup & Replication servers: score, findings with recommendations, global dashboard, full report per tenant, schedule, alarms and e-mail. |
+| [Health Check Lite](https://github.com/BaptisteTellier/healthcheck-vspc) | The essential health checks of the managed Veeam Backup & Replication servers, plus the results of VBR's own Security & Compliance Analyzer: score, recommendations, dashboard, report per tenant, schedule, alarms and e-mail. |
 | [Plugin Manager](https://github.com/VeeamHub/veeam-custom-plugins) | Install, update and remove VSPC plugins from this catalog. |
 | [Report Builder](https://github.com/VeeamHub/vspc-report-builder) | Build custom reports using VSPC REST API data. |
 
